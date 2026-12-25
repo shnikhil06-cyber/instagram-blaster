@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Instagram Highlighter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 340px;
+      min-height: 480px;
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #e8e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      padding: 20px 20px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      font-size: 11px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 400;
+    }
+
+    /* Status bar */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 6px 12px;
+      width: fit-content;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.2); }
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+    }
+
+    /* Body content */
+    .content {
+      padding: 16px;
+    }
+
+    /* Section */
+    .section {
+      background: #13131a;
+      border: 1px solid #1e1e2e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .section:hover {
+      border-color: #833ab4;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b6b80;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title span {
+      font-size: 13px;
+    }
+
+    /* Toggle row */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .toggle-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #c8c8d8;
+    }
+
+    .toggle-desc {
+      font-size: 11px;
+      color: #4a4a5a;
+      margin-top: 2px;
+    }
+
+    /* Toggle switch */
+    .toggle {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #2a2a3a;
+      border-radius: 24px;
+      transition: 0.3s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #5a5a6a;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(18px);
+      background: white;
+    }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: #0d0d14;
+      border: 1px solid #1a1a2a;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #833ab4, #fcb045);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #4a4a5a;
+      font-weight: 500;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Color picker */
+    .color-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .color-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .color-btn.active,
+    .color-btn:hover {
+      border-color: white;
+      transform: scale(1.15);
+    }
+
+    .color-btn::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .color-btn.active::after {
+      opacity: 1;
+    }
+
+    /* Post list */
+    .post-list {
+      max-height: 140px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #2a2a3a transparent;
+    }
+
+    .post-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+      cursor: pointer;
+      border-bottom: 1px solid #1a1a2a;
+    }
+
+    .post-item:last-child {
+      border-bottom: none;
+    }
+
+    .post-item:hover {
+      background: #1a1a2a;
+    }
+
+    .post-index {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d);
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .post-caption {
+      font-size: 11px;
+      color: #9090a0;
+      line-height: 1.4;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .no-posts {
+      text-align: center;
+      color: #3a3a4a;
+      font-size: 12px;
+      padding: 20px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #1a1a2a;
+      color: #8080a0;
+      border: 1px solid #2a2a3a;
+    }
+
+    .btn-secondary:hover {
+      background: #222235;
+      color: #c0c0d0;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 10px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .footer span {
+      font-size: 10px;
+      color: #3a3a4a;
+    }
+
+    .footer a {
+      font-size: 10px;
+      color: #833ab4;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">📸</div>
+      <div>
+        <h1>Instagram Highlighter</h1>
+        <p>DOM Manipulation · Educational</p>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div class="status-dot" id="statusDot"></div>
+      <span class="status-text" id="statusText">Checking page...</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+
+    <!-- Stats -->
+    <div class="section">
+      <div class="section-title"><span>📊</span> Page Stats</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="postCount">0</div>
+          <div class="stat-label">Posts Found</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="captionCount">0</div>
+          <div class="stat-label">With Captions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlight Controls -->
+    <div class="section">
+      <div class="section-title"><span>🎨</span> Highlight Options</div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Highlight Posts</div>
+          <div class="toggle-desc">Add glow border to all posts</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggleHighlight"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Show Captions</div>
+          <div class="toggle-desc">Reveal hidden captions overlay</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggleCaptions"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Dim Ads</div>
+          <div class="toggle-desc">Reduce opacity of sponsored posts</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggleDimAds"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Color picker -->
+      <div style="margin-top:12px;">
+        <div class="section-title" style="margin-bottom:8px;"><span>🌈</span> Highlight Color</div>
+        <div class="color-row" id="colorRow">
+          <div class="color-btn active" data-color="#833ab4" style="background:#833ab4;"></div>
+          <div class="color-btn" data-color="#fd1d1d" style="background:#fd1d1d;"></div>
+          <div class="color-btn" data-color="#fcb045" style="background:#fcb045;"></div>
+          <div class="color-btn" data-color="#4ade80" style="background:#4ade80;"></div>
+          <div class="color-btn" data-color="#38bdf8" style="background:#38bdf8;"></div>
+          <div class="color-btn" data-color="#f472b6" style="background:#f472b6;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post Reader -->
+    <div class="section">
+      <div class="section-title"><span>📝</span> Extracted Captions</div>
+      <div class="post-list" id="postList">
+        <div class="no-posts">Open Instagram & click "Scan Posts"</div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnScan">🔍 Scan Posts</button>
+      <button class="btn btn-secondary" id="btnReset">↺ Reset All</button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span>Educational Extension · DOM Manipulation Demo</span>
+  </div>
+
+  <script src="src/popup.js"></script>
+</body>
+</html>

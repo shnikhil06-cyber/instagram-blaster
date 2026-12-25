@@ -1,0 +1,45 @@
+/* ================================================
+   content.css — Injected styles for Instagram
+   Educational: CSS injected via manifest content_scripts
+   ================================================ */
+
+/* Caption overlay that appears on top of posts */
+.ig-caption-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  color: white;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 24px 14px 14px;
+  border-radius: 0 0 12px 12px;
+  pointer-events: none;
+  z-index: 999;
+  animation: fadeInOverlay 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth transition for all highlighted posts */
+[data-ig-highlighted] {
+  transition: box-shadow 0.3s ease !important;
+}
+
+/* Smooth transition for dimmed ads */
+[data-ig-dimmed] {
+  transition: opacity 0.4s ease, filter 0.4s ease !important;
+}
